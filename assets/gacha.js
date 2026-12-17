@@ -3,7 +3,6 @@
 // result is the product of each pick's chance, which sets the rarity rank.
 (function () {
   const { el, url, save, load } = DD;
-  const AI_NOTE = "（AI製・完全バイブコーディング）";
 
   // "Top X%": the share of all possible lives that are at least as rare as this one.
   // Worked out by listing every combination once (a few thousand at most).
@@ -62,7 +61,7 @@
     function intro() {
       app.replaceChildren(
         el("div", { class: "box" },
-          el("div", { class: "meta" }, game.tag + " · " + AI_NOTE),
+          el("div", { class: "meta" }, game.tag),
           el("h1", {}, game.title),
           el("p", {}, game.lead),
           el("div", { class: "reels" }, game.stages.map((s) => el("div", { class: "reel" }, el("span", { class: "reel-label" }, s.label), el("span", { class: "reel-value muted" }, "？")))),
@@ -119,8 +118,7 @@
         `レア度：上位${pct(top)}`,
         game.dare,
         DD.gameUrl(game.id),
-        game.tag,
-        AI_NOTE
+        game.tag
       ].join("\n");
 
       app.replaceChildren(
